@@ -1,0 +1,22 @@
+# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
+
+pkgname=biglinux-update-guidance
+pkgver=$(date +%y.%m.%d)
+pkgrel=$(date +%H%M)
+arch=('any')
+license=('GPL-2.0-or-later')
+makedepends=('git')
+url="https://github.com/biglinux/biglinux-update-guidance"
+pkgdesc="BigLinux's update guidance: the steps Pamac follows for an update"
+# Pamac reads the rules of every package that provides this.
+provides=('pamac-update-checks=1')
+source=("git+https://github.com/biglinux/biglinux-update-guidance.git")
+md5sums=(SKIP)
+
+package() {
+	cd "${srcdir}/${pkgname}/${pkgname}"
+	# Pamac reads only files owned by root that nobody else can write.
+	install -Dm644 -t "${pkgdir}/usr/share/pamac/update-guidance/biglinux" \
+		usr/share/pamac/update-guidance/biglinux/index.json \
+		usr/share/pamac/update-guidance/biglinux/guidance-v1.json
+}

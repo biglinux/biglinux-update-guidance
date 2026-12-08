@@ -1,0 +1,6 @@
+{
+  "namespace": "biglinux",
+  "name": {"en": "BigLinux"},
+  "pamac_minimum": "11.99.0",
+  "schemas": [1]
+}
